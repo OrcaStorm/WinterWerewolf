@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How the Grinches Stole Mafia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎄 How the Grinches Stole Mafia 🎄</h1>
+            <p class="subtitle">A festive twist on the classic Mafia game - Can you save Christmas from the scheming
+                Grinches?</p>
+            <button id="sound-toggle" class="btn btn-secondary" style="margin-top: 10px; font-size: 0.9em;">🔊 Sound
+                On</button>
+        </header>
+
+        <div id="setup-screen" class="screen active">
+            <h2>Game Setup</h2>
+            <div class="setup-controls">
+                <label for="player-count">Number of Players:</label>
+                <input type="number" id="player-count" min="4" max="20" value="6">
+
+                <div class="setup-mode">
+                    <label>
+                        <input type="radio" name="setup-mode" value="auto" checked> Auto Role Distribution
+                    </label>
+                    <label>
+                        <input type="radio" name="setup-mode" value="custom"> Custom Role Setup
+                    </label>
+                </div>
+
+                <div class="role-distribution" id="role-distribution">
+                    <!-- Role counts will be populated by JS -->
+                </div>
+
+                <div class="custom-roles hidden" id="custom-roles">
+                    <h3>Customize Roles:</h3>
+                    <div class="role-customizer">
+                        <div class="role-input">
+                            <label><img src="download.jpg" alt="Grinch"
+                                    style="width: 1.2em; height: 1.2em; object-fit: cover; border-radius: 3px; vertical-align: middle; margin-right: 5px;">
+                                Grinches:</label>
+                            <input type="number" id="custom-grinch" min="1" max="10" value="2">
+                        </div>
+                        <div class="role-input">
+                            <label>🎅 Santa:</label>
+                            <input type="number" id="custom-santa" min="0" max="1" value="1">
+                        </div>
+                        <div class="role-input">
+                            <label>🧝 Elves:</label>
+                            <input type="number" id="custom-elf" min="0" max="5" value="1">
+                        </div>
+                        <div class="role-input">
+                            <label>🦌 Reindeer:</label>
+                            <input type="number" id="custom-reindeer" min="0" max="10" value="1">
+                        </div>
+                        <div class="role-input">
+                            <label>⛄ Snowman:</label>
+                            <input type="number" id="custom-snowman" min="0" max="2" value="1">
+                        </div>
+                        <div class="role-input">
+                            <label>🎁 Jack in the Box:</label>
+                            <input type="number" id="custom-jester" min="0" max="1" value="0">
+                        </div>
+                    </div>
+                    <div class="custom-total">
+                        <strong>Total: <span id="custom-total">6</span> / <span id="target-total">6</span></strong>
+                    </div>
+                </div>
+
+                <div class="player-names-section" id="player-names-section">
+                    <h3>Player Names:</h3>
+                    <div class="player-names-grid" id="player-names-grid">
+                        <!-- Player name inputs will be populated by JS -->
+                    </div>
+                </div>
+
+                <button id="start-game" class="btn btn-primary">Start Christmas Game</button>
+            </div>
+        </div>
+
+        <div id="role-reveal-screen" class="screen">
+            <h2>Role Assignment</h2>
+            <div class="player-info">
+                <h3 id="current-player">Player 1</h3>
+                <p>Pass the device to this player, then they should tap to see their role</p>
+                <button id="reveal-role" class="btn btn-mystery">🎁 Reveal My Role</button>
+            </div>
+
+            <div id="role-display" class="role-card hidden">
+                <div class="role-content">
+                    <h3 id="role-name"></h3>
+                    <div id="role-icon"></div>
+                    <p id="role-description"></p>
+                    <div id="role-teammates"></div>
+                </div>
+                <button id="hide-role" class="btn btn-secondary">Hide Role & Pass Device</button>
+            </div>
+        </div>
+
+        <div id="grinch-screen" class="screen">
+            <div class="game-header">
+                <h2>🌙 Night at the North Pole - Grinches' Sabotage</h2>
+                <p><strong>Pass the device to all Grinches.</strong></p>
+            </div>
+
+            <div id="grinch-instruction" class="phase-content">
+                <div class="role-instruction">
+                    <h3>Grinches, time to cause chaos!</h3>
+                    <p>Discuss your evil plans and choose someone to eliminate from the Christmas village.</p>
+                    <button id="grinch-ready" class="btn btn-mystery">Grinches Are Ready</button>
+                </div>
+            </div>
+
+            <div id="grinch-selection" class="phase-content hidden">
+                <h3>Choose your target:</h3>
+                <div id="grinch-player-list" class="player-grid">
+                    <!-- Players will be populated by JS -->
+                </div>
+                <div class="action-buttons">
+                    <button id="confirm-grinch-action" class="btn btn-danger hidden">Confirm Elimination</button>
+                    <button id="skip-grinch-action" class="btn btn-secondary">Skip (No Elimination)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="snowman-screen" class="screen">
+            <div class="game-header">
+                <h2>❄️ Night at the North Pole - Snowman's Magic</h2>
+                <p><strong>Pass the device to the Snowman.</strong></p>
+            </div>
+
+            <div id="snowman-instruction" class="phase-content">
+                <div class="role-instruction">
+                    <h3>Snowman, use your winter magic!</h3>
+                    <p>Choose someone to protect with your magical snow shield from the Grinches' sabotage.</p>
+                    <button id="snowman-ready" class="btn btn-mystery">Snowman Is Ready</button>
+                </div>
+            </div>
+
+            <div id="snowman-selection" class="phase-content hidden">
+                <h3>Choose who to protect:</h3>
+                <div id="snowman-player-list" class="player-grid">
+                    <!-- Players will be populated by JS -->
+                </div>
+                <div class="action-buttons">
+                    <button id="confirm-snowman-action" class="btn btn-secondary hidden">Confirm Protection</button>
+                    <button id="skip-snowman-action" class="btn btn-secondary">Skip (No Protection)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="santa-screen" class="screen">
+            <div class="game-header">
+                <h2>🎅 Night at the North Pole - Santa's Investigation</h2>
+                <p><strong>Pass the device to Santa.</strong></p>
+            </div>
+
+            <div id="santa-instruction" class="phase-content">
+                <div class="role-instruction">
+                    <h3>Santa's Christmas Magic</h3>
+                    <p>Use your Christmas magic to investigate someone each night. If you're right, their true nature
+                        will be revealed to everyone!</p>
+                    <button id="santa-ready" class="btn btn-mystery">Santa Is Ready</button>
+                </div>
+            </div>
+
+            <div id="santa-selection" class="phase-content hidden">
+                <h3>Make your guess:</h3>
+                <div class="guess-controls">
+                    <select id="guess-player" class="guess-select">
+                        <option value="">Choose a player...</option>
+                    </select>
+                    <select id="guess-role" class="guess-select">
+                        <option value="">Choose a role...</option>
+                        <option value="grinch">Grinch <img src="download.jpg" alt="Grinch"
+                                style="width: 1em; height: 1em; object-fit: cover; border-radius: 3px; vertical-align: middle;">
+                        </option>
+                        <option value="elf">Christmas Elf 🧝</option>
+                        <option value="reindeer">Reindeer 🦌</option>
+                        <option value="snowman">Snowman ⛄</option>
+                        <option value="jester">Jack in the Box 🎁</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button id="make-guess" class="btn btn-mystery">Make Guess</button>
+                    <button id="skip-guess" class="btn btn-secondary">Skip Guess</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="santa-result-screen" class="screen">
+            <div class="game-header">
+                <h2>🎅 Santa's Guess Result</h2>
+                <p>Santa has made their guess...</p>
+            </div>
+
+            <div id="santa-guess-result" class="result-card">
+                <!-- Santa's guess result will be shown here -->
+            </div>
+
+            <div class="phase-content">
+                <button id="continue-after-santa" class="btn btn-primary">Continue to Day</button>
+            </div>
+        </div>
+
+        <div id="day-screen" class="screen">
+            <div class="game-header">
+                <h2>☀️ Morning in the Christmas Village - Town Meeting</h2>
+                <p>The villagers gather to discuss the night's events and vote!</p>
+            </div>
+
+            <div id="game-status" class="game-status">
+                <!-- Game status will be shown here -->
+            </div>
+
+            <div id="elimination-result" class="result-card">
+                <!-- Elimination result will be shown here -->
+            </div>
+
+            <div class="phase-content">
+                <h3>Vote to banish a suspected Grinch from the village:</h3>
+                <div id="voting-list" class="player-grid">
+                    <!-- Voting options will be populated by JS -->
+                </div>
+                <button id="confirm-vote" class="btn btn-danger hidden">Confirm Vote</button>
+            </div>
+        </div>
+
+        <div id="vote-result-screen" class="screen">
+            <div class="game-header">
+                <h2>📊 Voting Results</h2>
+                <p>The village has made their decision...</p>
+            </div>
+
+            <div id="vote-result" class="result-card">
+                <!-- Vote result will be shown here -->
+            </div>
+
+            <div class="phase-content">
+                <button id="continue-after-vote" class="btn btn-primary">Continue to Night</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-over-screen" class="screen">
+        <div class="game-result">
+            <h2 id="winner-announcement"></h2>
+            <div id="winner-icon"></div>
+            <p id="winner-description"></p>
+            <button id="new-game" class="btn btn-primary" style="margin: 20px 10px;">Start New Game</button>
+            <button id="export-log" class="btn btn-secondary" style="margin: 20px 10px;">📄 Export Game Log</button>
+            <div id="final-roles" class="roles-summary">
+                <!-- Final role reveal -->
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

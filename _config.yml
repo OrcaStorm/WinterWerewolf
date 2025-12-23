@@ -1,0 +1,12 @@
+title: "How the Grinches Stole Mafia"
+description: "A festive Christmas-themed twist on the classic Mafia/Werewolf party game!"
+theme: jekyll-theme-minimal
+
+# GitHub Pages settings
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+include:
+  - README.md

@@ -1,0 +1,35 @@
+{
+    "name": "how-the-grinches-stole-mafia",
+    "version": "1.0.0",
+    "description": "A festive Christmas-themed twist on the classic Mafia/Werewolf party game!",
+    "main": "index.html",
+    "scripts": {
+        "start": "python -m http.server 8000",
+        "serve": "python3 -m http.server 8000"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/your-username/how-the-grinches-stole-mafia.git"
+    },
+    "keywords": [
+        "mafia",
+        "werewolf",
+        "party-game",
+        "christmas",
+        "dr-seuss",
+        "grinch",
+        "social-deduction",
+        "browser-game",
+        "javascript",
+        "holiday"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "bugs": {
+        "url": "https://github.com/your-username/how-the-grinches-stole-mafia/issues"
+    },
+    "homepage": "https://your-username.github.io/how-the-grinches-stole-mafia/",
+    "engines": {
+        "node": ">=12.0.0"
+    }
+}
